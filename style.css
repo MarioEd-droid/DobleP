@@ -1,0 +1,238 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Jost", sans-serif;
+  background: #f3f1f1;
+  color: #1f1a1c;
+}
+
+h1, h2, h3, header strong, .precio {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+}
+
+input, select, button {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 2px;
+}
+
+input, select {
+  width: 100%;
+  border: 1px solid #ddd7d8;
+  background: white;
+}
+
+button {
+  border: 1px solid #461424;
+  background: #461424;
+  color: white;
+  cursor: pointer;
+}
+
+.borde {
+  background: white;
+  color: #461424;
+}
+
+.peligro {
+  background: white;
+  color: #a8261b;
+  border-color: #a8261b;
+}
+
+.mensaje {
+  color: #461424;
+  font-weight: 500;
+}
+
+#acceso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #461424;
+  color: white;
+  border: 18px solid #461424;
+  outline: 1px dashed #b08d57;
+  outline-offset: -26px;
+  padding: 40px;
+  text-align: center;
+}
+
+.marca h1 {
+  font-size: 3rem;
+}
+
+.monograma {
+  display: flex;
+  font-family: "Bodoni Moda", serif;
+  font-size: 9rem;
+  line-height: 1.1;
+}
+
+.monograma span:first-child {
+  transform: scaleX(-1);
+  margin-right: -12px;
+}
+
+.monograma span:last-child {
+  color: #b08d57;
+  margin-left: -12px;
+}
+
+#formAcceso {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: 30px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 30px;
+  background: #461424;
+  color: white;
+  border-bottom: 3px solid #b08d57;
+}
+
+header strong {
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav button {
+  border-color: #b08d57;
+  background: transparent;
+}
+
+nav .activo {
+  background: #b08d57;
+  color: #1f1a1c;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h2 {
+  margin-bottom: 16px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: end;
+  gap: 14px;
+  background: white;
+  padding: 20px;
+  margin-bottom: 36px;
+}
+
+.formulario .mensaje {
+  grid-column: 1 / -1;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filtros input, .filtros select {
+  max-width: 300px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.etiqueta {
+  background: white;
+  padding: 20px;
+  border-top: 5px solid #461424;
+  text-align: center;
+}
+
+.etiqueta p {
+  margin-bottom: 8px;
+}
+
+.precio {
+  font-size: 1.6rem;
+  border-top: 2px dashed #b08d57;
+  padding-top: 10px;
+}
+
+.poco {
+  color: #a8261b;
+  font-weight: 500;
+}
+
+.tabla {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd7d8;
+}
+
+th {
+  background: #1f1a1c;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  #acceso {
+    grid-template-columns: 1fr;
+  }
+
+  .monograma {
+    font-size: 5rem;
+  }
+
+  .marca h1 {
+    font-size: 2.2rem;
+  }
+}

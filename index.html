@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ropa Doble P</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="acceso">
+    <div class="marca">
+      <div class="monograma"><span>P</span><span>P</span></div>
+      <h1>Ropa Doble P</h1>
+      <p>Inventario y ventas</p>
+    </div>
+    <form id="formAcceso" novalidate>
+      <h2>Bienvenido</h2>
+      <label>Correo
+        <input type="email" id="correo">
+      </label>
+      <label>Contraseña
+        <input type="password" id="contrasena">
+      </label>
+      <p class="mensaje" id="mensajeAcceso"></p>
+      <button type="submit">Iniciar sesión</button>
+      <button type="button" class="borde" id="botonRegistro">Crear cuenta</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header>
+      <strong>Ropa Doble P</strong>
+      <nav>
+        <button type="button" id="botonInventario" class="activo">Inventario</button>
+        <button type="button" id="botonVentas">Ventas</button>
+        <button type="button" id="botonSalir">Cerrar sesión</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inventario">
+        <h2 id="tituloProducto">Nuevo producto</h2>
+        <form id="formProducto" class="formulario" novalidate>
+          <label>Nombre
+            <input id="nombre" maxlength="60">
+          </label>
+          <label>Categoría
+            <select id="categoria">
+              <option value="">Elige una</option>
+              <option>Camisas</option>
+              <option>Pantalones</option>
+              <option>Vestidos</option>
+              <option>Accesorios</option>
+            </select>
+          </label>
+          <label>Talla
+            <select id="talla">
+              <option value="">Elige una</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>Unitalla</option>
+            </select>
+          </label>
+          <label>Precio
+            <input type="number" id="precio" min="1" step="0.01">
+          </label>
+          <label>Existencias
+            <input type="number" id="stock" min="0" step="1">
+          </label>
+          <button type="submit">Guardar</button>
+          <button type="button" class="borde" id="botonCancelar">Cancelar</button>
+          <p class="mensaje" id="mensajeProducto"></p>
+        </form>
+
+        <h2>Colección</h2>
+        <div class="filtros">
+          <input type="search" id="buscar" placeholder="Buscar por nombre">
+          <select id="filtroCategoria">
+            <option value="">Todas las categorías</option>
+            <option>Camisas</option>
+            <option>Pantalones</option>
+            <option>Vestidos</option>
+            <option>Accesorios</option>
+          </select>
+        </div>
+        <div id="listaProductos" class="rejilla"></div>
+      </section>
+
+      <section id="ventas" hidden>
+        <h2>Registrar venta</h2>
+        <form id="formVenta" class="formulario" novalidate>
+          <label>Producto
+            <select id="producto"></select>
+          </label>
+          <label>Cantidad
+            <input type="number" id="cantidad" min="1" step="1">
+          </label>
+          <label>Cliente
+            <input id="cliente" maxlength="60">
+          </label>
+          <button type="submit">Vender</button>
+          <p class="mensaje" id="mensajeVenta"></p>
+        </form>
+
+        <h2>Historial</h2>
+        <div class="filtros">
+          <input type="search" id="buscarVenta" placeholder="Buscar por cliente">
+        </div>
+        <p id="totalVendido"></p>
+        <div class="tabla">
+          <table>
+            <thead>
+              <tr><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr>
+            </thead>
+            <tbody id="listaVentas"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
